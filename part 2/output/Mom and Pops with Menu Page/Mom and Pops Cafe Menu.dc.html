@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&amp;family=Karla:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #17100c; }
+  * { box-sizing: border-box; }
+  a { color: #E8B57A; text-decoration: none; }
+  a:hover { color: #F6D7AE; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+</helmet>
+<div style="background: #17100c; color: #F5EDE3; font-family: Karla, system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 22px clamp(20px, 5vw, 64px); border-bottom: 1px solid rgba(232, 181, 122, 0.18);">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <span style="font-family: Newsreader, Georgia, serif; font-size: 24px; letter-spacing: 0.01em; color: #F5EDE3;">Mom &amp; Pops</span>
+      <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #E8B57A;">Cafe</span>
+    </div>
+    <nav style="display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">
+      <a href="#menu" style="color: #E8B57A;" style-hover="color: #F6D7AE;">Menu</a>
+      <a href="#happy-mug" style="color: rgba(245, 237, 227, 0.72);" style-hover="color: #E8B57A;">Happy Mug</a>
+      <a href="#work" style="color: rgba(245, 237, 227, 0.72);" style-hover="color: #E8B57A;">Work Here</a>
+      <a href="#visit" style="color: rgba(245, 237, 227, 0.72);" style-hover="color: #E8B57A;">Visit</a>
+    </nav>
+  </header>
+
+  <sc-if value="{{ showTicker }}" hint-placeholder-val="{{ true }}">
+    <div style="border-bottom: 1px solid rgba(232, 181, 122, 0.18); background: #E8B57A; color: #24170F; overflow: hidden; white-space: nowrap;">
+      <div style="display: inline-flex; gap: 48px; padding: 9px 24px; animation: ticker 38s linear infinite; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; will-change: transform;">
+        <span>Gigabit ethernet at every seat</span><span>•</span><span>The Happy Mug — one dollar</span><span>•</span><span>Outlets, always</span><span>•</span><span>Music you can think through</span><span>•</span>
+        <span>Gigabit ethernet at every seat</span><span>•</span><span>The Happy Mug — one dollar</span><span>•</span><span>Outlets, always</span><span>•</span><span>Music you can think through</span><span>•</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <section id="menu" style="padding: clamp(40px, 6vw, 92px) clamp(20px, 5vw, 64px) clamp(48px, 7vw, 104px);">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 56px);">
+        <div style="min-width: 0;">
+          <p style="margin: 0 0 18px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #E8B57A;">Twelve things, made well</p>
+          <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.02em; color: #F8F1E7;">The Menu</h1>
+        </div>
+        <p style="margin: 0; max-width: 34ch; font-size: 16px; line-height: 1.65; color: rgba(245, 237, 227, 0.7); text-wrap: pretty;">Drinks pulled to order, pastries out of the oven each morning, and toast made while you find a seat.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: {{ gutter }};">
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/happy-mug.jpg" alt="The Happy Mug, a latte with heart art in a brown cup with coffee beans" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">The Happy Mug</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$1.00</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/latte.jpg" alt="Frothy latte in a speckled ceramic mug with cinnamon" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Latte</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$4.50</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/cappuccino.jpg" alt="Cup of cappuccino on a dark brown wooden table" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Cappuccino</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$4.25</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/cold-brew.jpg" alt="Iced coffee beverage with coffee beans on a table" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Cold Brew</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$4.00</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/chai-latte.jpeg" alt="Chai latte in a clear glass on a dark table" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Chai Latte</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$4.50</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/hot-chocolate.jpg" alt="Comforting mug of hot chocolate with marshmallows" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Hot Chocolate</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$3.75</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/butter-croissant.jpg" alt="Golden croissant with butter on a dark background" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Butter Croissant</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$3.50</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/blueberry-muffin.jpg" alt="Blueberry muffin on a light blue plate" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Blueberry Muffin</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$3.25</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/cinnamon-roll.jpg" alt="Freshly baked cinnamon roll with creamy white icing" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Cinnamon Roll</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$4.00</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/chocolate-chip-cookie.jpg" alt="Chocolate chip cookies on a dark background" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Chocolate Chip Cookie</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$2.50</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/bagel-cream-cheese.jpg" alt="Bagel sandwich with cream cheese and greens" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Bagel with Cream Cheese</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$3.75</span>
+          </div>
+        </article>
+
+        <article style="min-width: 0;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; background: #211711;">
+            <img src="images/avocado-toast.jpg" alt="Avocado toast on a dark plate, top view" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(232, 181, 122, 0.2); margin-top: 14px;">
+            <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; color: #F8F1E7;">Avocado Toast</h2>
+            <span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: clamp(12px, 1.05vw, 15px); color: #E8B57A; white-space: nowrap;">$8.50</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid rgba(232, 181, 122, 0.18); padding: 26px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245, 237, 227, 0.45);">
+    <span>Mom and Pops Cafe</span>
+    <span>1234 Main Street, San Francisco</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;gutter&quot;: { &quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 28, &quot;min&quot;: 8, &quot;max&quot;: 64, &quot;step&quot;: 2, &quot;unit&quot;: &quot;px&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;showTicker&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      gutter: (this.props.gutter ?? 28) + "px",
+      showTicker: this.props.showTicker ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>
